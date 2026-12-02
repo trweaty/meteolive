@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meteo Live - Pau & Munich</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at top left, #244d78, transparent 40%),
+    linear-gradient(135deg, #071426, #101e35 60%, #172d48);
+  padding: 35px 20px;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 45px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #48c6ef;
+}
+
+.status {
+  background: #123d36;
+  color: #55e5b0;
+  border: 1px solid #287d67;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #a7b9d1;
+  margin-bottom: 35px;
+  line-height: 1.6;
+}
+
+.cities {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.city-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.city-name {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.country {
+  color: #9eb4d0;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.weather-icon {
+  font-size: 48px;
+}
+
+.temperature {
+  font-size: 65px;
+  font-weight: 300;
+  margin: 25px 0 5px;
+}
+
+.description {
+  color: #b6c8dd;
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.detail {
+  background: rgba(255,255,255,0.06);
+  padding: 17px;
+  border-radius: 15px;
+}
+
+.detail small {
+  color: #9eb4d0;
+  display: block;
+  margin-bottom: 9px;
+}
+
+.detail strong {
+  font-size: 19px;
+}
+
+.hourly {
+  margin-top: 25px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 20px;
+}
+
+.hourly h3 {
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.hours {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.hour {
+  min-width: 65px;
+  background: rgba(255,255,255,.06);
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.hour span {
+  display: block;
+  margin: 9px 0;
+  font-size: 20px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 35px;
+  color: #8da3bf;
+  font-size: 12px;
+  line-height: 2;
+}
+
+@media(max-width: 750px) {
+  .cities {
+    grid-template-columns: 1fr;
+  }
+  header {
+    margin-bottom: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">METEO<span>LIVE</span></div>
+  <div class="status" id="status">● Connexion au serveur...</div>
+</header>
+
+<h1>Météo en direct 🌍</h1>
+<p class="subtitle">
+  Suivi météorologique de Pau et Munich<br>
+  Données actualisées automatiquement.
+</p>
+
+<div class="cities" id="cities">
+
+  <section class="card" id="pau">
+    <div class="city-top">
+      <div>
+        <div class="city-name">🇫🇷 Pau</div>
+        <div class="country">France · Europe</div>
+      </div>
+      <div class="weather-icon">⏳</div>
+    </div>
+    <div class="temperature">--°</div>
+    <div class="description">Chargement des données...</div>
+  </section>
+
+  <section class="card" id="munich">
+    <div class="city-top">
+      <div>
+        <div class="city-name">🇩🇪 Munich</div>
+        <div class="country">Allemagne · Europe</div>
+      </div>
+      <div class="weather-icon">⏳</div>
+    </div>
+    <div class="temperature">--°</div>
+    <div class="description">Chargement des données...</div>
+  </section>
+
+</div>
+
+<footer>
+  <div id="updated">En attente des données météo...</div>
+  <div>Serveur météo : Open-Meteo · Mise à jour toutes les 10 minutes</div>
+</footer>
+
+</div>
+
+<script>
+const cities = [
+  {
+    id: "pau",
+    name: "Pau",
+    latitude: 43.2951,
+    longitude: -0.3708
+  },
+  {
+    id: "munich",
+    name: "Munich",
+    latitude: 48.1372,
+    longitude: 11.5756
+  }
+];
+
+function weatherInfo(code) {
+  if (code === 0) return ["☀️", "Ciel dégagé"];
+  if (code <= 2) return ["🌤️", "Peu nuageux"];
+  if (code === 3) return ["☁️", "Couvert"];
+  if (code <= 48) return ["🌫️", "Brouillard"];
+  if (code <= 57) return ["🌧️", "Bruine"];
+  if (code <= 67) return ["🌧️", "Pluie"];
+  if (code <= 77) return ["❄️", "Neige"];
+  if (code <= 82) return ["🌦️", "Averses"];
+  if (code <= 86) return ["🌨️", "Averses de neige"];
+  if (code <= 99) return ["⛈️", "Orage"];
+  return ["🌡️", "Conditions météo"];
+}
+
+async function getWeather(city) {
+  const params = new URLSearchParams({
+    latitude: city.latitude,
+    longitude: city.longitude,
+    current: [
+      "temperature_2m",
+      "relative_humidity_2m",
+      "apparent_temperature",
+      "precipitation",
+      "weather_code",
+      "wind_speed_10m",
+      "wind_direction_10m"
+    ].join(","),
+    hourly: [
+      "temperature_2m",
+      "weather_code"
+    ].join(","),
+    timezone: "auto",
+    forecast_days: "1"
+  });
+
+  const response = await fetch(
+    "https://api.open-meteo.com/v1/forecast?" + params
+  );
+
+  if (!response.ok) {
+    throw new Error("Erreur serveur météo");
+  }
+
+  return await response.json();
+}
+
+function renderCity(city, data) {
+  const current = data.current;
+  const hourly = data.hourly;
+
+  const [icon, description] =
+    weatherInfo(current.weather_code);
+
+  const temperature = Math.round(current.temperature_2m);
+  const feels = Math.round(current.apparent_temperature);
+  const humidity = current.relative_humidity_2m;
+  const wind = Math.round(current.wind_speed_10m);
+  const rain = current.precipitation;
+  const direction = Math.round(current.wind_direction_10m);
+
+  const currentTime = new Date(current.time);
+  let startIndex = hourly.time.findIndex(
+    time => new Date(time) >= currentTime
+  );
+
+  if (startIndex < 0) startIndex = 0;
+
+  const nextHours = hourly.time.slice(
+    startIndex, startIndex + 6
+  );
+
+  const hoursHTML = nextHours.map((time, index) => {
+    const i = startIndex + index;
+    const [hourIcon] = weatherInfo(hourly.weather_code[i]);
+    const hour = time.slice(11, 16);
+
+    return `
+      <div class="hour">
+        ${hour}
+        <span>${hourIcon}</span>
+        ${Math.round(hourly.temperature_2m[i])}°
+      </div>
+    `;
+  }).join("");
+
+  const card = document.getElementById(city.id);
+
+  card.innerHTML = `
+    <div class="city-top">
+      <div>
+        <div class="city-name">
+          ${city.id === "pau" ? "🇫🇷" : "🇩🇪"} ${city.name}
+        </div>
+        <div class="country">
+          ${city.id === "pau" ? "France" : "Allemagne"} · Europe
+        </div>
+      </div>
+      <div class="weather-icon">${icon}</div>
+    </div>
+
+    <div class="temperature">${temperature}°C</div>
+    <div class="description">${description}</div>
+
+    <div class="details">
+      <div class="detail">
+        <small>🌡️ Ressenti</small>
+        <strong>${feels}°C</strong>
+      </div>
+
+      <div class="detail">
+        <small>💧 Humidité</small>
+        <strong>${humidity}%</strong>
+      </div>
+
+      <div class="detail">
+        <small>💨 Vent</small>
+        <strong>${wind} km/h</strong>
+      </div>
+
+      <div class="detail">
+        <small>🌧️ Précipitations</small>
+        <strong>${rain} mm</strong>
+      </div>
+
+      <div class="detail">
+        <small>🧭 Direction du vent</small>
+        <strong>${direction}°</strong>
+      </div>
+
+      <div class="detail">
+        <small>📍 Localisation</small>
+        <strong>${city.name}</strong>
+      </div>
+    </div>
+
+    <div class="hourly">
+      <h3>Prévisions horaires</h3>
+      <div class="hours">${hoursHTML}</div>
+    </div>
+  `;
+}
+
+async function updateWeather() {
+  const status = document.getElementById("status");
+
+  status.textContent = "● Connexion au serveur...";
+  
+  try {
+    const results = await Promise.all(
+      cities.map(async city => ({
+        city,
+        data: await getWeather(city)
+      }))
+    );
+
+    results.forEach(({city, data}) => {
+      renderCity(city, data);
+    });
+
+    status.textContent = "● Serveur connecté";
+    document.getElementById("updated").textContent =
+      "Dernière actualisation : " +
+      new Date().toLocaleString("fr-FR");
+
+  } catch (error) {
+    console.error(error);
+    status.textContent = "● Erreur de connexion";
+    document.getElementById("updated").textContent =
+      "Impossible de récupérer les données. Nouvelle tentative automatique.";
+  }
+}
+
+// Premier chargement
+updateWeather();
+
+// Actualisation toutes les 10 minutes
+setInterval(updateWeather, 10 * 60 * 1000);
+
+</script>
+</body>
+</html>
