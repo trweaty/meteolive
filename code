@@ -196,8 +196,6 @@ footer {
 
 <header>
   <div class="logo">METEO<span>LIVE</span></div>
-
-  <!-- SEUL MESSAGE D'ATTENTE CONSERVÉ -->
   <div class="status" id="status">
     ● En attente des données
   </div>
@@ -206,7 +204,8 @@ footer {
 <h1>Météo 🌍</h1>
 
 <p class="subtitle">
-  Suivi météorologique de Pau et Munich
+  Suivi météorologique de Pau et Munich<br>
+  Données en attente de collecte sur le serveur.
 </p>
 
 <div class="cities">
@@ -223,7 +222,7 @@ footer {
     </div>
 
     <div class="temperature">X °C</div>
-    <div class="description">&nbsp;</div>
+    <div class="description">En attente des données météo</div>
 
     <div class="details">
 
@@ -286,7 +285,7 @@ footer {
     </div>
 
     <div class="temperature">X °C</div>
-    <div class="description">&nbsp;</div>
+    <div class="description">En attente des données météo</div>
 
     <div class="details">
 
@@ -337,6 +336,13 @@ footer {
   </section>
 
 </div>
+
+<footer>
+  <div id="updated">
+    En attente de la collecte des informations météorologiques.
+  </div>
+  <div>Serveur météo : données en attente de réception</div>
+</footer>
 
 </div>
 </body>
