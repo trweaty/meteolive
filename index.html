@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meteo - Pau & Munich</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at top left, #244d78, transparent 40%),
+    linear-gradient(135deg, #071426, #101e35 60%, #172d48);
+  padding: 35px 20px;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 45px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #48c6ef;
+}
+
+.status {
+  background: #493b19;
+  color: #f5d477;
+  border: 1px solid #8a702d;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #a7b9d1;
+  margin-bottom: 35px;
+  line-height: 1.6;
+}
+
+.cities {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.city-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.city-name {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.country {
+  color: #9eb4d0;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.weather-icon {
+  font-size: 48px;
+}
+
+.temperature {
+  font-size: 65px;
+  font-weight: 300;
+  margin: 25px 0 5px;
+  color: #48c6ef;
+}
+
+.description {
+  color: #b6c8dd;
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.detail {
+  background: rgba(255,255,255,0.06);
+  padding: 17px;
+  border-radius: 15px;
+}
+
+.detail small {
+  color: #9eb4d0;
+  display: block;
+  margin-bottom: 9px;
+}
+
+.detail strong {
+  font-size: 19px;
+  color: #48c6ef;
+}
+
+.hourly {
+  margin-top: 25px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 20px;
+}
+
+.hourly h3 {
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.hours {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.hour {
+  min-width: 65px;
+  background: rgba(255,255,255,.06);
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.hour span {
+  display: block;
+  margin: 9px 0;
+  font-size: 20px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 35px;
+  color: #8da3bf;
+  font-size: 12px;
+  line-height: 2;
+}
+
+@media(max-width: 750px) {
+  .cities {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    margin-bottom: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">METEO<span>LIVE</span></div>
+  <div class="status" id="status">
+    ● En attente des données
+  </div>
+</header>
+
+<h1>Météo 🌍</h1>
+
+<p class="subtitle">
+  Suivi météorologique de Pau et Munich<br>
+  Données en attente de collecte sur le serveur.
+</p>
+
+<div class="cities">
+
+  <!-- CARTE DE PAU -->
+  <section class="card" id="pau">
+
+    <div class="city-top">
+      <div>
+        <div class="city-name">🇫🇷 Pau</div>
+        <div class="country">France · Europe</div>
+      </div>
+      <div class="weather-icon">❔</div>
+    </div>
+
+    <div class="temperature">X °C</div>
+    <div class="description">En attente des données météo</div>
+
+    <div class="details">
+
+      <div class="detail">
+        <small>🌡️ Ressenti</small>
+        <strong>X °C</strong>
+      </div>
+
+      <div class="detail">
+        <small>💧 Humidité</small>
+        <strong>X %</strong>
+      </div>
+
+      <div class="detail">
+        <small>💨 Vent</small>
+        <strong>X km/h</strong>
+      </div>
+
+      <div class="detail">
+        <small>🌧️ Précipitations</small>
+        <strong>X mm</strong>
+      </div>
+
+      <div class="detail">
+        <small>🧭 Direction du vent</small>
+        <strong>X °</strong>
+      </div>
+
+      <div class="detail">
+        <small>🔵 Pression atmosphérique</small>
+        <strong>X hPa</strong>
+      </div>
+
+    </div>
+
+    <div class="hourly">
+      <h3>Prévisions horaires</h3>
+      <div class="hours">
+        <div class="hour">Heure 1<span>❔</span>X °</div>
+        <div class="hour">Heure 2<span>❔</span>X °</div>
+        <div class="hour">Heure 3<span>❔</span>X °</div>
+        <div class="hour">Heure 4<span>❔</span>X °</div>
+        <div class="hour">Heure 5<span>❔</span>X °</div>
+        <div class="hour">Heure 6<span>❔</span>X °</div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- CARTE DE MUNICH -->
+  <section class="card" id="munich">
+
+    <div class="city-top">
+      <div>
+        <div class="city-name">🇩🇪 Munich</div>
+        <div class="country">Allemagne · Europe</div>
+      </div>
+      <div class="weather-icon">❔</div>
+    </div>
+
+    <div class="temperature">X °C</div>
+    <div class="description">En attente des données météo</div>
+
+    <div class="details">
+
+      <div class="detail">
+        <small>🌡️ Ressenti</small>
+        <strong>X °C</strong>
+      </div>
+
+      <div class="detail">
+        <small>💧 Humidité</small>
+        <strong>X %</strong>
+      </div>
+
+      <div class="detail">
+        <small>💨 Vent</small>
+        <strong>X km/h</strong>
+      </div>
+
+      <div class="detail">
+        <small>🌧️ Précipitations</small>
+        <strong>X mm</strong>
+      </div>
+
+      <div class="detail">
+        <small>🧭 Direction du vent</small>
+        <strong>X °</strong>
+      </div>
+
+      <div class="detail">
+        <small>🔵 Pression atmosphérique</small>
+        <strong>X hPa</strong>
+      </div>
+
+    </div>
+
+    <div class="hourly">
+      <h3>Prévisions horaires</h3>
+      <div class="hours">
+        <div class="hour">Heure 1<span>❔</span>X °</div>
+        <div class="hour">Heure 2<span>❔</span>X °</div>
+        <div class="hour">Heure 3<span>❔</span>X °</div>
+        <div class="hour">Heure 4<span>❔</span>X °</div>
+        <div class="hour">Heure 5<span>❔</span>X °</div>
+        <div class="hour">Heure 6<span>❔</span>X °</div>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<footer>
+  <div id="updated">
+    En attente de la collecte des informations météorologiques.
+  </div>
+  <div>Serveur météo : données en attente de réception</div>
+</footer>
+
+</div>
+</body>
+</html>
