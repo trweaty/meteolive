@@ -216,7 +216,7 @@ footer {
 
     <div class="city-top">
       <div>
-        <div class="city-name">🇫🇷 Pau</div>
+        <div class="city-name"> Pau</div>
         <div class="country">France · Europe</div>
       </div>
       <div class="weather-icon">❔</div>
@@ -279,7 +279,7 @@ footer {
 
     <div class="city-top">
       <div>
-        <div class="city-name">🇩🇪 Munich</div>
+        <div class="city-name"> Munich</div>
         <div class="country">Allemagne · Europe</div>
       </div>
       <div class="weather-icon">❔</div>
